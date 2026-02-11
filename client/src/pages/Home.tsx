@@ -68,22 +68,22 @@ const services = [
 
 const portfolio = [
   {
-    title: "AR‑Grade Landing Systems",
-    desc: "Conversion-focused pages with 3D hero, scroll choreography, and high lighthouse scores.",
-    tags: ["Brand", "SEO", "Motion", "3D"],
-    testId: "card-portfolio-landing",
+    title: "LMS & Educational Platforms",
+    desc: "Scalable Learning Management Systems with interactive courses, student tracking, and gamified experiences.",
+    tags: ["LMS", "Education", "Scalable", "Interactivity"],
+    testId: "card-portfolio-lms",
   },
   {
-    title: "Ops Dashboards",
-    desc: "Real-time dashboards with crisp data hierarchy, filters, and delightful empty/loading states.",
-    tags: ["Analytics", "UX", "Charts", "Reliability"],
-    testId: "card-portfolio-dashboard",
+    title: "Blockchain Payment Solutions",
+    desc: "Secure, decentralized transaction systems using blockchain technology for transparent and fast feel-less payments.",
+    tags: ["Blockchain", "Web3", "Crypto", "Fintech"],
+    testId: "card-portfolio-blockchain",
   },
   {
-    title: "Mobile Product MVPs",
-    desc: "From idea to store-ready: authentication, flows, performance, and robust state management.",
-    tags: ["MVP", "Mobile", "Performance", "QA"],
-    testId: "card-portfolio-mobile",
+    title: "AI Skin Cancer Detection",
+    desc: "High-precision computer vision models for early skin cancer screening and dermatological analysis.",
+    tags: ["AI", "Healthcare", "Computer Vision", "Detection"],
+    testId: "card-portfolio-ai-healthcare",
   },
 ] as const;
 
