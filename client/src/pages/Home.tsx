@@ -57,6 +57,14 @@ const services = [
     testId: "card-service-consulting",
   },
   {
+    key: "uiux",
+    title: "UI/UX Design",
+    icon: Sparkles,
+    desc: "Premium interface design with a focus on usability, glassmorphism, and motion choreography.",
+    chips: ["Figma", "Design System", "Prototyping", "UX"],
+    testId: "card-service-uiux",
+  },
+  {
     key: "cloud",
     title: "Cloud Solutions",
     icon: Cloud,
