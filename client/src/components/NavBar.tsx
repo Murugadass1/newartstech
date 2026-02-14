@@ -63,10 +63,8 @@ export function NavBar() {
               className="group flex items-center gap-2 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/20 rounded-xl px-2 py-1"
               data-testid="button-nav-home"
             >
-              <div className="relative h-9 w-9 rounded-xl bg-gradient-to-br from-primary/35 via-card/30 to-accent/30 border border-white/10 shadow-lg shadow-black/30 overflow-hidden">
-                <div className="absolute inset-0 bg-[radial-gradient(60%_80%_at_30%_20%,hsl(var(--primary)/0.45),transparent_60%)]" />
-                <div className="absolute -bottom-4 -right-4 h-10 w-10 rounded-full bg-accent/25 blur-xl" />
-                <div className="absolute top-1.5 left-1.5 h-2 w-2 rounded-full bg-primary shadow-[0_0_0_6px_hsl(var(--primary)/0.12)]" />
+              <div className="relative h-10 w-10 rounded-xl border border-white/10 shadow-lg overflow-hidden flex items-center justify-center">
+                <img src="/logo.png" alt="ARTS Tech Logo" className="h-full w-full object-cover" />
               </div>
               <div className="leading-tight text-left">
                 <div
