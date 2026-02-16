@@ -17,37 +17,46 @@ export async function registerRoutes(
       const created = await storage.createContactMessage(input);
 
       if (resend) {
+        console.log("Attempting to send email via Resend to artstechnologia@gmail.com...");
         try {
           const { data, error } = await resend.emails.send({
             from: "ARTS Tech <onboarding@resend.dev>",
             to: "artstechnologia@gmail.com",
-            subject: `New Contact Message from ${input.name}`,
+            subject: `New Message from ${input.name}`,
+            replyTo: input.email,
             html: `
               <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #eee; border-radius: 10px;">
-                <h2 style="color: #333; border-bottom: 2px solid #7c3aed; padding-bottom: 10px;">New Message from Website</h2>
-                <div style="margin-top: 20px;">
-                  <p><strong>Name:</strong> ${input.name}</p>
-                  <p><strong>Email:</strong> ${input.email}</p>
-                  <p><strong>Phone:</strong> ${input.phone}</p>
-                  <p><strong>Service:</strong> ${input.service}</p>
-                  <p style="margin-top: 20px;"><strong>Message:</strong></p>
-                  <div style="background: #f9f9f9; padding: 15px; border-radius: 5px; color: #555;">
-                    ${input.message.replace(/\n/g, '<br/>')}
-                  </div>
+                <h2 style="color: #7c3aed; border-bottom: 2px solid #7c3aed; padding-bottom: 10px; margin-bottom: 20px;">New Website Message</h2>
+                
+                <div style="margin-bottom: 25px;">
+                  <p style="margin: 5px 0;"><strong>Sender Name:</strong> ${input.name}</p>
+                  <p style="margin: 5px 0;"><strong>Sender Email:</strong> ${input.email}</p>
+                  <p style="margin: 5px 0;"><strong>Phone Number:</strong> ${input.phone || 'Not provided'}</p>
+                  <p style="margin: 5px 0;"><strong>Requested Service:</strong> ${input.service}</p>
                 </div>
-                <p style="margin-top: 30px; font-size: 12px; color: #999;">Sent from ARTS Tech Contact Form</p>
+
+                <div style="background-color: #f9f9f9; padding: 20px; border-radius: 8px; border-left: 4px solid #7c3aed;">
+                  <p style="margin: 0; font-weight: bold; color: #444; margin-bottom: 10px;">Message Content:</p>
+                  <p style="margin: 0; white-space: pre-wrap; color: #555; line-height: 1.6;">${input.message}</p>
+                </div>
+
+                <div style="margin-top: 30px; padding-top: 15px; border-top: 1px solid #eee; font-size: 12px; color: #888; text-align: center;">
+                  <p>This message was sent via the contact form on the ARTS Tech website.</p>
+                </div>
               </div>
             `,
           });
           
           if (error) {
-            console.error("Resend API error:", error);
+            console.error("Resend API Error Detail:", JSON.stringify(error, null, 2));
           } else {
-            console.log("Email sent successfully:", data?.id);
+            console.log("Email successfully dispatched to Resend. ID:", data?.id);
           }
         } catch (emailError) {
-          console.error("Failed to send email:", emailError);
+          console.error("Critical error during Resend attempt:", emailError);
         }
+      } else {
+        console.warn("RESEND_API_KEY is missing. Email skipped.");
       }
 
       return res.status(201).json(created);
