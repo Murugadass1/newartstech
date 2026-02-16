@@ -21,7 +21,7 @@ export async function registerRoutes(
         try {
           const { data, error } = await resend.emails.send({
             from: "ARTS Tech <onboarding@resend.dev>",
-            to: "murugadass200304@gmail.com",
+            to: "artstechnologia@gmail.com",
             subject: `New Message from ${input.name}`,
             replyTo: input.email,
             html: `
